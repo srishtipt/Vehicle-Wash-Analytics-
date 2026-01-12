@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Wash Analytics | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563EB;
+            --secondary: #3B82F6;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --gray: #64748B;
+            --success: #10B981;
+            --danger: #EF4444;
+            --radius: 16px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --header-h: 130px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            padding-top: var(--header-h);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-h);
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .navbar .logo i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .iccw-header-logo,
+        .iitm-header-logo {
+            height: 80px;
+            max-height: 80px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            margin-left: 10px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 25px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.85rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: background 0.15s ease, transform 0.12s ease;
+            border: 1px solid rgba(15,23,42,0.04);
+            display: inline-block;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #e2e8f0;
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: var(--header-h);
+            left: 0;
+            right: 0;
+            background: var(--white);
+            flex-direction: column;
+            padding: 20px;
+            gap: 10px;
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: var(--white);
+            padding: 100px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e5e7eb;
+            margin-bottom: 10px;
+        }
+
+        .hero-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #60a5fa;
+            font-weight: 600;
+            margin-top: 15px;
+            font-size: 1.05rem;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-arrow:hover {
+            transform: translateX(5px);
+        }
+
+        .hero-arrow i {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-arrow:hover i {
+            transform: translateX(5px);
+        }
+
+        section {
+            padding: 80px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section.white-bg {
+            background: var(--white);
+        }
+
+        section h2 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        section p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .why-matters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .why-matters-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #F1F5F9;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: cardFadeIn 0.6s ease forwards;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes cardFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .why-matters-card:nth-child(1) { animation-delay: 0.1s; }
+        .why-matters-card:nth-child(2) { animation-delay: 0.2s; }
+        .why-matters-card:nth-child(3) { animation-delay: 0.3s; }
+        .why-matters-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .why-matters-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .why-matters-card p {
+            margin: 0;
+            font-size: 1.15rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #F1F5F9;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: statFadeIn 0.6s ease forwards;
+        }
+
+        @keyframes statFadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-box:nth-child(1) { animation-delay: 0.1s; }
+        .stat-box:nth-child(2) { animation-delay: 0.2s; }
+        .stat-box:nth-child(3) { animation-delay: 0.3s; }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .parameters-section {
+            margin-top: 50px;
+        }
+
+        .parameters-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .parameters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .parameter-chip {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            padding: 20px 30px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: chipFadeIn 0.5s ease forwards;
+        }
+
+        @keyframes chipFadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .parameter-chip:nth-child(1) { animation-delay: 0.1s; }
+        .parameter-chip:nth-child(2) { animation-delay: 0.2s; }
+        .parameter-chip:nth-child(3) { animation-delay: 0.3s; }
+        .parameter-chip:nth-child(4) { animation-delay: 0.4s; }
+        .parameter-chip:nth-child(5) { animation-delay: 0.5s; }
+
+        .parameter-chip:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .accordion-section {
+            margin-top: 30px;
+        }
+
+        .accordion-item {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid var(--primary);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+        }
+
+        .accordion-header {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .accordion-header h3 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+            padding: 0 30px 25px 30px;
+        }
+
+        .accordion-content ul {
+            margin: 15px 0 0 0;
+            padding-left: 25px;
+        }
+
+        .accordion-content ul li {
+            margin-bottom: 12px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .proof-section {
+            margin-top: 30px;
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .proof-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft 0.6s ease forwards;
+            height: 110px;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .proof-card:nth-child(1) { animation-delay: 0.1s; }
+        .proof-card:nth-child(2) { animation-delay: 0.2s; }
+        .proof-card:nth-child(3) { animation-delay: 0.3s; }
+        .proof-card:nth-child(4) { animation-delay: 0.4s; }
+        .proof-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .proof-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-left-width: 8px;
+        }
+
+        .proof-card-text {
+            font-size: 1.05rem;
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid #F1F5F9;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardFadeIn 0.6s ease forwards;
+        }
+
+        .benefit-card:nth-child(1) { animation-delay: 0.1s; }
+        .benefit-card:nth-child(2) { animation-delay: 0.2s; }
+        .benefit-card:nth-child(3) { animation-delay: 0.3s; }
+        .benefit-card:nth-child(4) { animation-delay: 0.4s; }
+        .benefit-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text {
+            font-size: 1.05rem;
+            color: var(--dark);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .roadmap-container {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .roadmap-trigger {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 30px 50px;
+            border-radius: var(--radius);
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+            border: none;
+        }
+
+        .roadmap-trigger:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .roadmap-trigger.expanded {
+            transform: scale(0.95);
+            opacity: 0.7;
+        }
+
+        .roadmap-items {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease;
+            width: 100%;
+            margin-top: 0;
+        }
+
+        .roadmap-items.expanded {
+            max-height: 2000px;
+            margin-top: 40px;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .roadmap-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .roadmap-items.expanded .roadmap-card {
+            animation: roadmapSlideIn 0.6s ease forwards;
+        }
+
+        @keyframes roadmapSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .roadmap-items.expanded .roadmap-card:nth-child(1) { animation-delay: 0.1s; }
+        .roadmap-items.expanded .roadmap-card:nth-child(2) { animation-delay: 0.2s; }
+        .roadmap-items.expanded .roadmap-card:nth-child(3) { animation-delay: 0.3s; }
+        .roadmap-items.expanded .roadmap-card:nth-child(4) { animation-delay: 0.4s; }
+        .roadmap-items.expanded .roadmap-card:nth-child(5) { animation-delay: 0.5s; }
+        .roadmap-items.expanded .roadmap-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .roadmap-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .roadmap-card p {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .who-section {
+            margin-top: 30px;
+        }
+
+        .who-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #F1F5F9;
+            transition: all 0.3s ease;
+        }
+
+        .who-item:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .who-header {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .who-header:hover {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        .who-header h3 {
+            color: var(--dark);
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .who-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .who-item.active .who-icon {
+            transform: rotate(180deg);
+        }
+
+        .who-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: var(--white);
+        }
+
+        .who-item.active .who-content {
+            max-height: 500px;
+            padding: 25px 30px;
+        }
+
+        .who-content p {
+            margin: 0;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 4%;
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid2)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .cta-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: #e5e7eb;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .cta-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .cta-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+        }
+
+        .cta-arrow:hover {
+            transform: translateX(8px);
+            color: #93c5fd;
+        }
+
+        .cta-arrow i {
+            transition: transform 0.3s ease;
+        }
+
+        .cta-arrow:hover i {
+            transform: translateX(5px);
+        }
+
+        .footer {
+            background-color: #1a2332;
+            color: var(--white);
+            padding: 12px 24px;
+            margin-top: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+            font-size: 0.95rem;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.12);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .footer-text {
+            font-size: 1.13rem;
+            font-weight: 600;
+            margin: 0;
+            flex-shrink: 0;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            font-size: 1.9rem;
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            font-size: 1.13rem;
+            color: #ffffff;
+            margin: 0;
+            border: none;
+            padding: 0;
+            flex-shrink: 0;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 1200px) {
+            .why-matters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .stat-number {
+                font-size: 2.2rem;
+            }
+
+            .why-matters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-matters-card {
+                min-height: 200px;
+            }
+
+            .accordion-header h3,
+            .who-header h3 {
+                font-size: 1.2rem;
+            }
+
+            .roadmap-trigger {
+                font-size: 1.2rem;
+                padding: 20px 30px;
+            }
+            .footer {
+            background-color: #1a2332;
+            color: var(--white);
+            padding: 14px 34px;
+            margin-top: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            z-index: 950;
+            flex-shrink: 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.12);
+            transform: translateY(100%);
+            transition: transform 220ms ease-in-out;
+            will-change: transform;
+        }
+
+        .footer.visible { transform: translateY(0); }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0;
+            flex-shrink: 0;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            font-size: 1.8rem;
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            font-size: 0.9rem;
+            color: #ffffff;
+            margin: 0;
+            border: none;
+            padding: 0;
+            flex-shrink: 0;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="images/iccw_logo.png" alt="ICCW Logo" class="iccw-header-logo" />
+            <img src="images/iitm_logo.png" alt="IITM Logo" class="iitm-header-logo" />
+            <div class="brand-text">International Centre for Clean Water</div>
+        </div>
+        <div class="nav-links">
+            <a href="./index.html" class="nav-link active">Home</a>
+            <a href="./dashboard.html" class="nav-link">Dashboard</a>
+            <a href="./regions.html" class="nav-link">Regions</a>
+            <a href="./gallery.html" class="nav-link">Gallery</a>
+            <a href="./contact-us.html" class="nav-link">Contact-us</a>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">
+            <i class="ri-menu-4-line"></i>
+        </button>
+    </nav>
+
+    <div class="mobile-nav" id="mobileMenu">
+        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="./dashboard.html" class="nav-link">Dashboard</a>
+        <a href="./regions.html" class="nav-link">Regions</a>
+        <a href="./gallery.html" class="nav-link">Gallery</a>
+        <a href="./contact-us.html" class="nav-link">Contact-us</a>
+</div>
+<main>
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Transforming India's Vehicle Wash Sector Towards Water Security</h1>
+            <p>India's first national baseline assessment of water use, wastewater management, and sustainability in vehicle washing practices. A comprehensive study conducted by the International Centre for Clean Water (ICCW), IIT Madras, with support from NITI Aayog and UNOPS, covering 607 vehicle wash centres across India—from metros to peri-urban and rural regions.</p>
+            <div class="hero-arrow">
+                <i class="ri-arrow-right-line"></i>
+                <span>Driving evidence-based policy, technology adoption, and circular water management.</span>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <h2>Why This Study Matters</h2>
+        <p>Vehicle washing is one of India's fastest-growing but least-regulated water-consuming service sectors.</p>
+        <div class="why-matters-grid">
+            <div class="why-matters-card">
+                <p>Rapid urbanisation and rising vehicle ownership have led to a surge in washing facilities</p>
+            </div>
+            <div class="why-matters-card">
+                <p>Heavy dependence on groundwater and potable water sources</p>
+            </div>
+            <div class="why-matters-card">
+                <p>Widespread discharge of untreated wastewater into drains and water bodies</p>
+            </div>
+            <div class="why-matters-card">
+                <p>Absence of national benchmarks, sector-specific regulations, or monitoring systems</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px;">This study fills a critical national data gap, providing the first scientific evidence base to guide regulation, infrastructure planning, and sustainable practices in the vehicle wash sector.</p>
+    </section>
+
+    <section class="white-bg">
+        <h2>Study at a Glance</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number" data-target="607">0</div>
+                <div class="stat-label">vehicle wash centres surveyed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" data-target="11">0</div>
+                <div class="stat-label">cities across India, including metro, tier-2, tier-3, and peri-urban regions</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" data-target="3">0</div>
+                <div class="stat-label">Manual, semi-automated, and automated systems assessed</div>
+            </div>
+        </div>
+        <div class="parameters-section">
+            <div class="parameters-title">Parameters analysed:</div>
+            <div class="parameters-grid">
+                <div class="parameter-chip">Water consumption per vehicle</div>
+                <div class="parameter-chip">Freshwater source dependency</div>
+                <div class="parameter-chip">Wastewater generation and disposal</div>
+                <div class="parameter-chip">Treatment and recycling efficiency</div>
+                <div class="parameter-chip">Regulatory compliance</div>
+            </div>
+        </div>
+        <p style="margin-top: 40px;">This location-specific, field-based assessment establishes India's first national baseline for vehicle wash water use and environmental impact.</p>
+    </section>
+
+    <section>
+        <h2>Key National Insights</h2>
+        
+        <div class="accordion-section">
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>A Hidden Water Hotspot</h3>
+                    <i class="ri-arrow-down-s-line accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>Vehicle washing consumes ~607 million litres of freshwater per day</li>
+                        <li>~157.9 billion litres used nationally between 2015–2025</li>
+                        <li>Equivalent to the annual domestic water needs of multiple medium-sized Indian cities</li>
+                        <li>Two-wheelers alone account for ~48% of total water use</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>High Groundwater Dependency</h3>
+                    <i class="ri-arrow-down-s-line accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>~55% of centres rely on borewell groundwater</li>
+                        <li>Municipal supply and tanker water form the remainder</li>
+                        <li>Water-stressed regions show the highest dependence on self-extracted sources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Untreated Wastewater Discharge</h3>
+                    <i class="ri-arrow-down-s-line accordion-icon"></i>
+                </div>
+                <div class="accordion-content">
+                    <ul>
+                        <li>80–90% of wash water becomes wastewater</li>
+                        <li>53% of centres discharge wastewater without any treatment</li>
+                        <li>Majority rely only on basic settling chambers, insufficient for chemical pollutants</li>
+                        <li>Health risks observed among workers due to prolonged exposure to untreated effluents</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="white-bg">
+        <h2>Proof That Change Is Possible</h2>
+        
+        <h3>Validated Water Recycling Solutions</h3>
+        <p>The study evaluated advanced recycling technologies, including IoT-enabled modular systems, demonstrating that:</p>
+        <div class="proof-grid">
+            <div class="proof-card">
+                <p class="proof-card-text">95–98% water recovery is achievable</p>
+            </div>
+            <div class="proof-card">
+                <p class="proof-card-text">Freshwater dependency reduced to ~3%</p>
+            </div>
+            <div class="proof-card">
+                <p class="proof-card-text">Per-vehicle water use reduced to &lt;7 litres</p>
+            </div>
+            <div class="proof-card">
+                <p class="proof-card-text">Treated water meets CPCB reuse standards</p>
+            </div>
+            <div class="proof-card">
+                <p class="proof-card-text">Each litre reused up to 30 times</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px;">These results confirm that closed-loop vehicle washing is viable at scale in India.</p>
+    </section>
+
+    <section>
+        <h2>Environmental & Economic Benefits</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="ri-water-flash-line"></i>
+                </div>
+                <p class="benefit-text">Potential to save 25–30 billion litres of freshwater annually</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="ri-plant-line"></i>
+                </div>
+                <p class="benefit-text">Reduced groundwater extraction and urban drain pollution</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="ri-money-dollar-circle-line"></i>
+                </div>
+                <p class="benefit-text">Lower operating costs for service providers</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="ri-bar-chart-box-line"></i>
+                </div>
+                <p class="benefit-text">Strong alignment with ESG reporting and sustainability goals</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="ri-shield-check-line"></i>
+                </div>
+                <p class="benefit-text">Improved occupational safety and compliance readiness</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="white-bg">
+        <h2>Roadmap for Sustainable Vehicle Washing</h2>
+        <p>The study proposes a phased national transition strategy, including:</p>
+        
+        <div class="roadmap-container">
+            <button class="roadmap-trigger" id="roadmapTrigger">Key Implementation Areas</button>
+            <div class="roadmap-items" id="roadmapItems">
+                <div class="roadmap-grid">
+                    <div class="roadmap-card">
+                        <p>Standardised water-use and recycling benchmarks</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <p>Mandatory treatment and reuse infrastructure</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <p>Digital water audits and real-time monitoring</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <p>Capacity building and operator certification</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <p>Financial incentives and green credits</p>
+                    </div>
+                    <div class="roadmap-card">
+                        <p>Consumer awareness through "Green Wash Centre" certification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p style="margin-top: 40px;">This roadmap aligns with India's commitments under SDG 6, SDG 9, and SDG 12.</p>
+    </section>
+
+    <section>
+        <h2>Who This Is For</h2>
+        <div class="who-section">
+            <div class="who-item">
+                <div class="who-header">
+                    <h3>Policymakers & Regulators</h3>
+                    <i class="ri-arrow-down-s-line who-icon"></i>
+                </div>
+                <div class="who-content">
+                    <p>Evidence-based insights to develop water-use regulations, monitoring frameworks, and sector-specific policies for vehicle washing.</p>
+                </div>
+            </div>
+            <div class="who-item">
+                <div class="who-header">
+                    <h3>Urban Local Bodies & State Agencies</h3>
+                    <i class="ri-arrow-down-s-line who-icon"></i>
+                </div>
+                <div class="who-content">
+                    <p>Data-driven guidance for infrastructure planning, wastewater management, and sustainable water resource allocation.</p>
+                </div>
+            </div>
+            <div class="who-item">
+                <div class="who-header">
+                    <h3>Automobile OEMs & Dealerships</h3>
+                    <i class="ri-arrow-down-s-line who-icon"></i>
+                </div>
+                <div class="who-content">
+                    <p>Opportunities to integrate water-efficient washing solutions into service offerings and ESG commitments.</p>
+                </div>
+            </div>
+            <div class="who-item">
+                <div class="who-header">
+                    <h3>Technology Providers & Startups</h3>
+                    <i class="ri-arrow-down-s-line who-icon"></i>
+                </div>
+                <div class="who-content">
+                    <p>Market insights and validation for water recycling technologies, IoT-enabled systems, and circular economy solutions.</p>
+                </div>
+            </div>
+            <div class="who-item">
+                <div class="who-header">
+                    <h3>Researchers & Development Partners</h3>
+                    <i class="ri-arrow-down-s-line who-icon"></i>
+                </div>
+                <div class="who-content">
+                    <p>Comprehensive baseline data for further research, pilot projects, and collaborative initiatives on water sustainability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <h2>Call to Action</h2>
+        <h2 style="margin-top: 30px; margin-bottom: 20px;">Building a Circular Water Economy for Vehicle Washing</h2>
+        <p>This report provides the technical foundation, national benchmarks, and policy direction needed to transform vehicle washing from an informal, water-intensive activity into a regulated, resource-efficient, and environmentally responsible sector.</p>
+        <div class="cta-links">
+            <div class="cta-arrow">
+                <i class="ri-arrow-right-line"></i>
+                <span>Explore the full report</span>
+            </div>
+            <div class="cta-arrow">
+                <i class="ri-arrow-right-line"></i>
+                <span>Enable data-driven policy</span>
+            </div>
+            <div class="cta-arrow">
+                <i class="ri-arrow-right-line"></i>
+                <span>Scale sustainable water solutions</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-text">Developed by ICCW</div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/ICCWIndia" target="_blank" rel="noopener noreferrer" title="Facebook">
+                <i class="ri-facebook-fill"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/iccw/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                <i class="ri-linkedin-fill"></i>
+            </a>
+            <a href="https://x.com/ICCWIndia" target="_blank" rel="noopener noreferrer" title="Twitter">
+                <i class="ri-twitter-x-fill"></i>
+            </a>
+            <a href="https://www.instagram.com/iccw_iitm/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                <i class="ri-instagram-fill"></i>
+            </a>
+            <a href="https://www.youtube.com/@iccwnews7325" target="_blank" rel="noopener noreferrer" title="YouTube">
+                <i class="ri-youtube-fill"></i>
+            </a>
+        </div>
+        <div class="footer-bottom">© 2026 ICCW. All Rights Reserved.</div>
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenu.classList.toggle('active');
+    }
+
+    const sections = document.querySelectorAll('section');
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.accordion-item').forEach(acc => {
+                acc.classList.remove('active');
+            });
+            
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    function animateCounter(element) {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const counter = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                element.textContent = target;
+                clearInterval(counter);
+            } else {
+                element.textContent = Math.floor(current);
+            }
+        }, 16);
+    }
+
+    const statObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const statNumbers = entry.target.querySelectorAll('.stat-number');
+                statNumbers.forEach(num => {
+                    if (num.textContent === '0') {
+                        animateCounter(num);
+                    }
+                });
+                statObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.querySelector('.stats-grid');
+    if (statsSection) {
+        statObserver.observe(statsSection.parentElement);
+    }
+
+    const roadmapTrigger = document.getElementById('roadmapTrigger');
+    const roadmapItems = document.getElementById('roadmapItems');
+    let roadmapExpanded = false;
+
+    roadmapTrigger.addEventListener('click', () => {
+        roadmapExpanded = !roadmapExpanded;
+        if (roadmapExpanded) {
+            roadmapItems.classList.add('expanded');
+            roadmapTrigger.classList.add('expanded');
+        } else {
+            roadmapItems.classList.remove('expanded');
+            roadmapTrigger.classList.remove('expanded');
+        }
+    });
+
+    const whoHeaders = document.querySelectorAll('.who-header');
+    whoHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.who-item').forEach(who => {
+                who.classList.remove('active');
+            });
+            
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
